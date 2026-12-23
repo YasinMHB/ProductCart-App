@@ -46,6 +46,7 @@ formEl.addEventListener("submit", (e) => {
   let unit;
   const notes = formData.get("notes");
 
+  console.log(unitEl.value)
   if (unitEl.value !== "others") {
     unit = formData.get("unit");
   } else {
@@ -64,6 +65,8 @@ formEl.addEventListener("submit", (e) => {
   renderProducts();
 
   formEl.reset();
+  unit_input_container.style.display = "none";
+  unit_containerEl.style.display = "block";
   console.log(cart_product);
 });
 
@@ -109,6 +112,7 @@ unitEl.addEventListener("change", () => {
   }
 });
 
+// hundling actions
 productsEl.addEventListener("click", (event) => {
   if (event.target.classList.contains("checkbox")) {
     const product_info = event.target.closest(".product-info");

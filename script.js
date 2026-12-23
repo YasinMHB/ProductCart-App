@@ -13,6 +13,8 @@ const productsEl = document.getElementById("products");
 let delete_btnEl;
 
 let cart_product = [];
+let data = JSON.parse(localStorage.getItem('cart_product'))
+data && data.map((cart)=> cart_product.push(cart))
 
 function product_progress() {
   for (let i = 0; i < total_productsEl.length; i++) {
@@ -71,8 +73,6 @@ formEl.addEventListener("submit", (e) => {
 });
 
 function renderProducts() {
-    let data = JSON.parse(localStorage.getItem('cart_product'))
-    console.log(data);
     
   productsEl.innerHTML = cart_product
     .map(

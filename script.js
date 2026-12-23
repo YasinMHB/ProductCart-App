@@ -15,10 +15,12 @@ let delete_btnEl;
 let cart_product = [];
 let data = JSON.parse(localStorage.getItem('cart_product'))
 data && data.map((cart)=> cart_product.push(cart))
+renderProducts()
 
 function product_progress() {
+
   for (let i = 0; i < total_productsEl.length; i++) {
-    total_productsEl[i].textContent = cart_product.length < 9? `${cart_product.length}`: cart_product.length;
+    total_productsEl[i].textContent = cart_product.length;
   }
 
   let unCompleted_count = cart_product.filter(
@@ -34,8 +36,12 @@ function product_progress() {
     total_completedEl[i].textContent = completed_count < 9? `${completed_count}`: completed_count;
   }
 
-  progressEl.style.width = 
-    parseInt(total_completedEl.textContent) / parseInt(total_productsEl.textContent) * 100 + '%'
+  if (cart_product.length < 1){
+    return;
+  }
+  progressEl.style.width = `${completed_count / cart_product.length * 100}%` ;
+  console.log((completed_count / cart_product.length) * 100) 
+
   
 }
 
@@ -48,7 +54,6 @@ formEl.addEventListener("submit", (e) => {
   let unit;
   const notes = formData.get("notes");
 
-  console.log(unitEl.value)
   if (unitEl.value !== "others") {
     unit = formData.get("unit");
   } else {
@@ -69,7 +74,6 @@ formEl.addEventListener("submit", (e) => {
   formEl.reset();
   unit_input_container.style.display = "none";
   unit_containerEl.style.display = "block";
-  console.log(cart_product);
 });
 
 function renderProducts() {
@@ -108,6 +112,7 @@ function renderProducts() {
 unitEl.addEventListener("change", () => {
   if (unitEl.value === "others") {
     unit_input_container.style.display = "block";
+    unit_inputEl.focus() 
     unit_containerEl.style.display = "none";
   }
 });
@@ -134,11 +139,14 @@ productsEl.addEventListener("click", (event) => {
 
     renderProducts();
 
-    console.log(cart_product);
-  } else if (event.target.classList.contains("edit-btn")) {
+  } 
+  else if (event.target.classList.contains("edit-btn")) {
     console.log("later we edit");
   } else if (event.target.classList.contains("delete-btn")) {
-    console.log("");
+    const id = event.target.closest('.product-actions').firstElementChild.textContent;
+    cart_product = cart_product.filter((product) => parseInt(product.id) !== parseInt(id) && product )
+    console.log(cart_product)
+    renderProducts()
   } else {
     console.log("");
   }

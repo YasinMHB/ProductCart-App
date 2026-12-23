@@ -331,18 +331,37 @@ img{
     color: #205C43;
 }
 
+.progress-indicator{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    justify-items: center;
+    gap: 10px;
+}
+
+.progress-indicator p{
+    color: #53635A;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1rem;
+}
+
 #indicator{
     margin-top: 20px;
     width: 100%;
     height: 10px;
+    background-color: #b4cdc5;
+    border-radius: 20px;
 }
 
 #progress{
-    border-radius: 20px;
     background-color: #143D30;
-    /* width: 50%; */
+    border-radius: 20px;
+    width: 0;
     height: 10px;
 }
+
+
 
 @media (max-width: 480px){
     .product{

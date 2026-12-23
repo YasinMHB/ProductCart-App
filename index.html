@@ -36,7 +36,7 @@
       
       <section class="add-product">
         <div class="header">
-          <img src="" alt="" />
+          <div class="plus-img">+</div>
           <div>
             <h2>Add product</h2>
             <p>Enter the details for a new cart item.</p>
@@ -44,7 +44,7 @@
         </div>
 
         <form id="form">
-          <label for="name">product name *</label>
+          <label for="name">product name: *</label>
           <input
             type="text"
             name="product_name"
@@ -53,15 +53,19 @@
           />
 
           <div class="product-detail">
-            <label for="quantity">Quantity</label>
-            <input
-              type="text"
-              name="quantity"
-              id="quantity"
-              min="1"
-              value="1"
-            />
-            <div id="unit-container">
+            <div class="quantity">
+              <label for="quantity">Quantity</label>
+              <input
+                type="text"
+                name="quantity"
+                id="quantity"
+                min="1"
+                value="1"
+              />
+            </div>
+            
+            <div class="unit-container">
+              <div id="option-unit">
               <label for="unit">Unit</label>
               <select name="unit" id="unit">
                 <option value="KG">kg</option>
@@ -71,17 +75,19 @@
               </select>
             </div>
 
-            <div id="unit-input-container" style="display: none">
-              <label for="unit-input">Enter Your unit</label>
+            <div id="input-unit" style="display: none">
+              <label for="unit-input">Enter Your unit: *</label>
               <input
                 type="text"
                 name="unit-input"
                 id="unit-input"
-                value="1231"
+                placeholder="eg. Kg"
               />
             </div>
+            </div>
+            
           </div>
-          <label for="notes">product name <span>optional</span></label>
+          <label for="notes">notes <span class="optional">optional</span></label>
           <input
             type="text"
             id="notes"
@@ -89,9 +95,8 @@
             placeholder="Add a brand or a reminder"
           />
 
-          <button>
-            <img src="circle-plus-solid-full.svg" alt="" width="20" />
-            Add product
+          <button class="submit-btn">
+            <span>+</span>Add product
           </button>
         </form>
       </section>
@@ -99,7 +104,7 @@
       <section class="view-products">
         <div class="header">
           <div class="detail-container">
-            <h3>All items</h3>
+            <h2>All items</h2>
             <p>Check off a product to mark it complete.</p>
           </div>
           <div class="count-container">

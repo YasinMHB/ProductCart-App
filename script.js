@@ -5,8 +5,8 @@ const total_completedEl = document.getElementsByClassName("total-completed");
 const formEl = document.getElementById("form");
 const unitEl = document.getElementById("unit");
 const unit_inputEl = document.getElementById("unit-input");
-const unit_containerEl = document.getElementById("unit-container");
-const unit_input_container = document.getElementById("unit-input-container");
+const unit_containerEl = document.getElementById("option-unit");
+const unit_input_container = document.getElementById("input-unit");
 
 const productsEl = document.getElementById("products");
 let delete_btnEl;
@@ -70,9 +70,9 @@ function renderProducts() {
     .map(
       (product) =>
         `
-            <div class="product">
+            <div class="product${product.status === 'Completed' ? ' is-completed' : ''}">
                 <div class="product-info">
-                    <input class="checkbox" type="checkbox" ${product.status === 'Completed'? 'checked': id='nothing'} >
+                    <input class="checkbox" type="checkbox" ${product.status === 'Completed' ? 'checked' : ''} >
                     <div class="name-status">
                         <h4>${product.quantity}${product.unit} ${product.name}</h4>
                         <div class="status">${product.status}</div>                

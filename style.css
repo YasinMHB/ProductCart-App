@@ -38,14 +38,21 @@ header p{
     border-radius: 20px;
 }
 
+section{
+    margin: 10px;
+    padding: 15px;
+    border-radius: 1rem;
+    border: 1px solid #DCE5DD;
+
+}
 
 
 .cart-summary{
+    border: none;
     background-color: #143D30;
     border-radius: 18px;
     color: #fff;
-    margin: 10px;
-    padding: 15px;
+    
 }
 
 .cart-summary h1{
@@ -97,6 +104,245 @@ header p{
     color: #143D30;
 }
 
+
+
+.add-product .header{
+    display: flex;
+    gap: 10px;
+}
+
+.plus-img{
+    /* display: inline-block; */
+    padding: 10px 15px;
+    text-align: center;
+    background-color: #EAF3EA;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #205C43;
+}
+
+
+.header h2{
+    font-size: 19px;
+    line-height: 25px;
+    font-weight: 600;
+    color: #16271F;
+}
+
+.header p{
+    margin-top: 5px;
+    color: #53635A;
+    font-size: 12px;
+    line-height: 17px;
+}
+
+form label{
+    display: block;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    color: #16271F;
+    margin-top: 10px;
+}
+
+form input,select{
+    display: block;
+    width: 100%;
+    background-color: #FAFCF9;
+    border-radius: 9px;
+    border: 1px solid #DCE5DD;
+    padding: 15px 10px;
+    margin-top: 3px;
+}
+
+form select{
+    cursor: pointer;
+}
+
+form input:focus, select:focus{
+    outline: none;
+    border: 1px solid #205C43;
+}
+
+.product-detail{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.optional{
+    color: #53635A;
+    font-size: 11px;
+    font-weight: 400;
+}
+.submit-btn{
+    margin-top: 10px;
+    border: none;
+    background-color: #205C43;
+    border-radius: 10px;
+    width: 100%;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    padding: 15px;
+    cursor: pointer;
+}
+
+.submit-btn span{
+    display: inline-block;
+    padding-right: 10px;
+    font-size: 20px;
+}
+
+.submit-btn:hover{
+    background-color: #276d50;
+}
+
+.submit-btn:active{
+    background-color: #1a4e38;
+}
+
+.view-products .header{
+    display: flex;
+    justify-content: space-between;
+}
+
+.view-products .count-container{
+    background-color: #EAF3EA;
+    border-radius: 20px;
+    height: fit-content;
+    padding: 5px 15px;
+}
+
+.view-products .count-container p{
+    color: #235941;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+}
+
 img{
     width: 30px;
 }
+
+#products{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.product{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #DCE5DD;
+    border-radius: 12px;
+    background-color: #FAFCF9;
+}
+
+.product-info{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.checkbox{
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    accent-color: #205C43;
+    cursor: pointer;
+}
+
+.name-status{
+    min-width: 0;
+}
+
+.name-status h4{
+    color: #16271F;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.status{
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: #F0F3EF;
+    color: #53635A;
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 600;
+}
+
+.product-actions{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.edit-btn,
+.delete-btn{
+    border: 1px solid #DCE5DD;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background-color: #FFFFFF;
+    color: #205C43;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-btn:hover{
+    background-color: #EAF3EA;
+}
+
+.delete-btn{
+    border: none;
+    background-color: transparent;
+    color: #A33B32;
+}
+
+.delete-btn:hover{
+    border-color: #E5B9B4;
+    background-color: #FFF1EF;
+}
+
+.product.is-completed{
+    background-color: #F5F8F3;
+}
+
+.product.is-completed .name-status h4{
+    color: #7B8981;
+    text-decoration: line-through;
+}
+
+.product.is-completed .status{
+    background-color: #D8F1AC;
+    color: #205C43;
+}
+
+@media (max-width: 480px){
+    .product{
+        align-items: flex-start;
+    }
+
+    .product-actions{
+        flex-direction: column;
+    }
+
+    .edit-btn,
+    .delete-btn{
+        width: 64px;
+    }
+}
+

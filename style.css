@@ -331,6 +331,19 @@ img{
     color: #205C43;
 }
 
+#indicator{
+    margin-top: 20px;
+    width: 100%;
+    height: 10px;
+}
+
+#progress{
+    border-radius: 20px;
+    background-color: #143D30;
+    /* width: 50%; */
+    height: 10px;
+}
+
 @media (max-width: 480px){
     .product{
         align-items: flex-start;

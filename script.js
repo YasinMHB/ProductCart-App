@@ -7,6 +7,7 @@ const unitEl = document.getElementById("unit");
 const unit_inputEl = document.getElementById("unit-input");
 const unit_containerEl = document.getElementById("option-unit");
 const unit_input_container = document.getElementById("input-unit");
+const progressEl  = document.getElementById('progress')
 
 const productsEl = document.getElementById("products");
 let delete_btnEl;
@@ -15,21 +16,25 @@ let cart_product = [];
 
 function product_progress() {
   for (let i = 0; i < total_productsEl.length; i++) {
-    total_productsEl[i].textContent = cart_product.length < 9? `0${cart_product.length}`: cart_product.length;
+    total_productsEl[i].textContent = cart_product.length < 9? `${cart_product.length}`: cart_product.length;
   }
 
   let unCompleted_count = cart_product.filter(
     (product) => product.status === "Un completed",
   ).length;
 
-  total_unCompletedEl.textContent = unCompleted_count < 9? `0${unCompleted_count}`: unCompleted_count;
+  total_unCompletedEl.textContent = unCompleted_count < 9? `${unCompleted_count}`: unCompleted_count;
   // total_unCompletedEl.firstElementChild
   let completed_count = cart_product.filter(
       (product) => product.status === "Completed",
     ).length;
   for (let i = 0; i < total_completedEl.length; i++) {
-    total_completedEl[i].textContent = completed_count < 9? `0${completed_count}`: completed_count;
+    total_completedEl[i].textContent = completed_count < 9? `${completed_count}`: completed_count;
   }
+
+  progressEl.style.width = 
+    parseInt(total_completedEl.textContent) / parseInt(total_productsEl.textContent) * 100 + '%'
+  
 }
 
 formEl.addEventListener("submit", (e) => {
@@ -91,8 +96,11 @@ function renderProducts() {
 
     localStorage.setItem('cart_product', JSON.stringify(cart_product))
 
+
     product_progress();
 }
+
+
 
 unitEl.addEventListener("change", () => {
   if (unitEl.value === "others") {
